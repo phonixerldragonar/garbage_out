@@ -1,0 +1,92 @@
+name: garbage_out
+description: "A new Flutter project."
+
+publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.9.2
+
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: any
+
+  cupertino_icons: ^1.0.8
+  flutter_native_splash: ^2.4.7
+  flutter_form_builder: ^10.2.0
+  carousel_slider: ^5.1.1
+  form_builder_validators: ^11.2.0
+  flutter_riverpod: ^3.0.3
+  riverpod_annotation: ^3.0.3
+  go_router: ^17.0.0
+  freezed_annotation: ^3.1.0
+  json_annotation: ^4.9.0
+  dio: ^5.9.1
+  hive_ce: ^2.19.3
+  hive_ce_flutter: ^2.3.4
+  webview_flutter: ^4.13.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^5.0.0
+  riverpod_generator: ^3.0.3
+  build_runner: ^2.7.1
+  custom_lint: ^0.8.0
+  riverpod_lint: ^3.0.3
+  flutter_launcher_icons: ^0.14.4
+  freezed: ^3.2.3
+  json_serializable: ^6.11.1
+  hive_ce_generator: ^1.9.2
+
+
+# The following section is specific to Flutter packages.
+flutter:
+  generate: true
+  uses-material-design: true
+
+  assets:
+    - assets/images/
+
+  # fonts:
+  #   - family: Schyler
+  #     fonts:
+  #       - asset: fonts/Schyler-Regular.ttf
+  #       - asset: fonts/Schyler-Italic.ttf
+  #         style: italic
+  #   - family: Trajan Pro
+  #     fonts:
+  #       - asset: fonts/TrajanPro.ttf
+  #       - asset: fonts/TrajanPro_Bold.ttf
+  #         weight: 700
+  #
+  # For details regarding fonts from package dependencies,
+  # see https://flutter.dev/to/font-from-package
+
+
+
+flutter_native_splash:
+  color: "#1B998B"
+  image: assets/images/Logo.png
+  branding: assets/images/Logo.png
+  branding_mode: center
+  android_gravity: center
+  ios_content_mode: center
+  android: true
+  ios: true
+  web: true
+  android_12:
+    color: "#1B998B"
+
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/images/Logo.png"
+  android_adaptive_icon_background: "#1B998B"

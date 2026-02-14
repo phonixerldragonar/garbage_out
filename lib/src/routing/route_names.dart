@@ -1,0 +1,17 @@
+enum RouteNames {
+  intro,
+  login,
+  gmailLogin,
+  appleLogin,
+  signup,
+  additionalSignup,
+  home,
+  pickups,
+  bins,
+  rewards,
+  myPickups,
+  payment,
+  paymentDetails,
+  profile,
+  support,
+}

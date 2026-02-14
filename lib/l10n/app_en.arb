@@ -1,0 +1,7 @@
+{
+  "@@locale": "en",
+  "appTitle": "My App",
+  "@appTitle": {"description": "App title"},
+  "helloWorld": "Hello World!",
+  "welcomeUser": "Welcome, {userName}!"
+}

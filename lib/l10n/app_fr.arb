@@ -1,0 +1,6 @@
+{
+  "@@locale": "fr",
+  "appTitle": "Mon App",
+  "helloWorld": "Bonjour le monde!",
+  "welcomeUser": "Bienvenue, {userName}!"
+}

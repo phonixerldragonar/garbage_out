@@ -1,15 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:garbage_out/src/common_widgets/drop_down_field.dart';
-import 'package:garbage_out/src/common_widgets/horizontal_or_bar.dart';
+import 'package:garbage_out/src/common_widgets/app_text_button.dart';
 import 'package:garbage_out/src/common_widgets/switch_btn.dart';
 import 'package:garbage_out/src/common_widgets/txt_btn.dart';
-import 'package:garbage_out/src/common_widgets/txt_form_field.dart';
 import 'package:garbage_out/src/constant/padding_constant.dart';
 import 'package:garbage_out/src/features/payment/presentation/paymentType.dart';
 import 'package:garbage_out/src/routing/route_names.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../common_widgets/overlap_container.dart';
 import '../../../constant/color_constant.dart';
 import '../../../constant/gap_constant.dart';
 
@@ -22,16 +21,15 @@ class PaymentPage extends ConsumerStatefulWidget {
 
 class _PaymentPageState extends ConsumerState<PaymentPage> {
   PaymentType? selectedPayment;
+  bool _saveSwitch = false;
+
 
   void _onPaymentSelected(PaymentType payment) {
     setState(() {
       selectedPayment = payment;
     });
 
-    context.goNamed(
-      RouteNames.paymentDetails.name,
-      extra: payment,
-    );
+    context.goNamed(RouteNames.paymentDetails.name, extra: payment);
   }
 
   @override
@@ -58,8 +56,8 @@ class _PaymentPageState extends ConsumerState<PaymentPage> {
                   'Select A Payment Method',
                   style: TextStyle(
                     fontWeight: FontWeight.bold,
-                    fontSize: 18,
-                    color: paintGreen,
+                    fontSize: 20,
+                    color: darkGreen,
                   ),
                 ),
               ),
@@ -72,21 +70,26 @@ class _PaymentPageState extends ConsumerState<PaymentPage> {
                     paySymbol: 'At-Money',
                     isSelected: selectedPayment == PaymentType.atMoney,
                     onChanged: () => _onPaymentSelected(PaymentType.atMoney),
+                    imgUrl: 'assets/images/ATM-Logo-01.png',
                   ),
                   ModeOfPay(
                     paySymbol: 'Telcel Cash',
                     isSelected: selectedPayment == PaymentType.teleCelCash,
-                    onChanged: () => _onPaymentSelected(PaymentType.teleCelCash),
+                    onChanged: () =>
+                        _onPaymentSelected(PaymentType.teleCelCash),
+                    imgUrl: 'assets/images/Telecel-Cash-logo.jpeg',
                   ),
                   ModeOfPay(
                     paySymbol: 'Mtm MoMo',
                     isSelected: selectedPayment == PaymentType.mtmMomo,
                     onChanged: () => _onPaymentSelected(PaymentType.mtmMomo),
+                    imgUrl: 'assets/images/MTN_logo.png',
                   ),
                   ModeOfPay(
                     paySymbol: 'MasterCard',
                     isSelected: selectedPayment == PaymentType.mastercard,
                     onChanged: () => _onPaymentSelected(PaymentType.mastercard),
+                    imgUrl: 'assets/images/master_card_logo.png',
                   ),
                 ],
               ),
@@ -94,7 +97,14 @@ class _PaymentPageState extends ConsumerState<PaymentPage> {
               gph20,
               Row(
                 children: [
-                  SwitchBtn(),
+                  SwitchBtn(
+                    switchValue: _saveSwitch,
+                    onChanged: (bool newValue) {
+                      setState(() {
+                        _saveSwitch = newValue;
+                      });
+                    },
+                  ),
                   gpw10,
                   Expanded(
                     child: Text(
@@ -108,14 +118,8 @@ class _PaymentPageState extends ConsumerState<PaymentPage> {
                 ],
               ),
               gph20,
-              TxtBtn(
-                onPressed: () {},
-                addText: 'Confirm',
-                backgroundColor: lightGrey,
-                borderColor: lightGrey,
-                txtColor: paintGreen,
-                withIcon: false,
-              ),
+              //AppTextButton(text: "Confirm", onPressed: () {}),
+
             ],
           ),
         ),
@@ -124,38 +128,39 @@ class _PaymentPageState extends ConsumerState<PaymentPage> {
   }
 }
 
-
-
 class ModeOfPay extends StatelessWidget {
   const ModeOfPay({
     super.key,
     required this.paySymbol,
     required this.isSelected,
     required this.onChanged,
+    required this.imgUrl,
   });
 
   final String paySymbol;
   final bool isSelected;
   final VoidCallback onChanged;
+  final String imgUrl;
 
   @override
   Widget build(BuildContext context) {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        //Image.asset(paySymbol),
-        Text(
-          paySymbol,
-          style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
+        OverlapContainer(
+          innerColor: Colors.grey.shade200,
+          outerColor: Colors.green.shade200,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Image.asset(imgUrl, width: 150, height: 120,),
+              gph10,
+              SwitchBtn(switchValue: isSelected, onChanged: (_) => onChanged()),
+            ],
+          ),
         ),
-        gph10,
-        SwitchBtn(
-          switchValue: isSelected,
-          onChanged: (_) => onChanged(),
-        ),
+        gph20,
       ],
     );
   }
 }
-
-

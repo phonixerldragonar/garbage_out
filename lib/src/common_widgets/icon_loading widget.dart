@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:garbage_out/src/constant/color_constant.dart';
 import 'package:garbage_out/src/constant/gap_constant.dart';
 
 class IconLoadingWidget extends StatelessWidget {
@@ -24,15 +25,15 @@ class IconLoadingWidget extends StatelessWidget {
                     width: size + 50,
                     height: size + 50,
                     child: CircularProgressIndicator(
-                      valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                      valueColor: AlwaysStoppedAnimation<Color>(darkGreen),
                     ),
                   ),
-                  Image.asset('assets/logos/logo.png', color: Colors.white),
+                  Image.asset('assets/images/trash_man.png', color: paintGreen, width: 40, height: 40,),
                 ],
               ),
             ),
             gph10,
-            Text('Please wait...', style: TextStyle(color: Colors.white)),
+            Text('Please wait...', style: TextStyle(color: darkGreen, fontSize: 18)),
           ],
         ),
       ),

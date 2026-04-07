@@ -1,10 +1,11 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:garbage_out/src/constant/color_constant.dart';
 import 'package:garbage_out/src/constant/gap_constant.dart';
 
-class DropDownField extends StatefulWidget {
-  const DropDownField({
+class AppFormDropDownField extends StatefulWidget {
+  const AppFormDropDownField({
     super.key,
     required this.name,
     required this.items,
@@ -12,6 +13,10 @@ class DropDownField extends StatefulWidget {
     this.prefixIcon,
     this.applyUpperName = true,
     this.style, required this.selectedStatus,
+    this.onChanged,
+    this.fillColor,
+    this.hintText,
+    this.helperText
   });
 
   final String name;
@@ -21,12 +26,17 @@ class DropDownField extends StatefulWidget {
   final TextStyle? style;
   final bool applyUpperName;
   final String selectedStatus;
+  final ValueChanged<String>? onChanged;
+  final Color? fillColor;
+  final String? hintText;
+  final String? helperText;
+
 
   @override
-  State<DropDownField> createState() => _DropDownFieldState();
+  State<AppFormDropDownField> createState() => _DropDownFieldState();
 }
 
-class _DropDownFieldState extends State<DropDownField> {
+class _DropDownFieldState extends State<AppFormDropDownField> {
   late String selectedItem;
 
   @override
@@ -47,27 +57,25 @@ class _DropDownFieldState extends State<DropDownField> {
           initialValue: selectedItem,
           borderRadius: BorderRadius.circular(8),
           style: widget.style,
-          icon: Icon(Icons.keyboard_arrow_down_outlined),
+          icon: Icon(CupertinoIcons.chevron_down),
           dropdownColor: Colors.white,
           decoration: InputDecoration(
             prefixIcon: widget.prefixIcon,
+            hintText: widget.hintText,
+            helperText: widget.helperText,
             filled: true,
             contentPadding: EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-            fillColor: mediumGrey,
+            fillColor: widget.fillColor ?? Colors.grey.shade200,
             border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8),
-              borderSide: BorderSide(color: mediumGrey),
-            ),
-            enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8),
-              borderSide: BorderSide(color: mediumGrey),
+              borderRadius: BorderRadius.circular(12),
+              borderSide: BorderSide.none,
             ),
             focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8),
-              borderSide: BorderSide(color: Colors.green, width: 2),
+              borderRadius: BorderRadius.circular(12),
+              borderSide: BorderSide(color: paintGreen, width: 2),
             ),
             errorBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8),
+              borderRadius: BorderRadius.circular(12),
               borderSide: BorderSide(color: Colors.red, width: 2),
             ),
             hoverColor: Colors.white54,
@@ -78,18 +86,22 @@ class _DropDownFieldState extends State<DropDownField> {
               setState(() {
                 selectedItem = val;
               });
+
+              if (widget.onChanged != null) {
+                widget.onChanged!(val);   // 👈 notify parent
+              }
             }
           },
           items:
-              widget.items.map((category) {
-                return DropdownMenuItem(
-                  value: category,
-                  child: _categoryItemList(
-                    category: category,
-                    isSelected: selectedItem == category,
-                  ),
-                );
-              }).toList(),
+          widget.items.map((category) {
+            return DropdownMenuItem(
+              value: category,
+              child: _categoryItemList(
+                category: category,
+                isSelected: selectedItem == category,
+              ),
+            );
+          }).toList(),
           selectedItemBuilder: (context) {
             return widget.items.map((category) {
               return Align(

@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'auth_repository.dart';
+part of 'api_auth_repository.dart';
 
 // **************************************************************************
 // RiverpodGenerator
@@ -48,4 +48,4 @@ final class AuthRepositoryProvider
   }
 }
 
-String _$authRepositoryHash() => r'16c543c0a058996d3366b022e76fb8f098f15839';
+String _$authRepositoryHash() => r'af80fc66a219902ce49bc40d792f379a8c09192b';

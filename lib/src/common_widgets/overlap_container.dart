@@ -3,17 +3,20 @@ import 'package:garbage_out/src/constant/color_constant.dart';
 import 'package:garbage_out/src/constant/padding_constant.dart';
 
 class OverlapContainer extends StatelessWidget {
-  const OverlapContainer({super.key, this.child});
+  const OverlapContainer({super.key, this.child, this.innerColor = Colors.white, this.outerColor = darkGreen, this.width});
 
   final Widget? child;
+  final Color innerColor;
+  final Color outerColor;
+  final double? width;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: double.infinity,
+      width: width,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(10),
-        color: darkGreen,
+        color: outerColor,
         boxShadow: [
           BoxShadow(
             color: Colors.black.withAlpha(50),
@@ -24,12 +27,12 @@ class OverlapContainer extends StatelessWidget {
         ],
       ),
       child: Container(
-        width: double.infinity,
+        width: width,
         padding: pdAll10,
         margin: EdgeInsets.only(bottom: 5),
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10),
-            color: Colors.white
+            color: innerColor
         ),
         child: child,
       ),

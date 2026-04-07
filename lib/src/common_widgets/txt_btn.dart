@@ -13,10 +13,10 @@ class TxtBtn extends StatelessWidget {
     this.withIcon = true,
     this.icon = Icons.login,
     this.iconColor = Colors.black,
-    this.padding = const EdgeInsets.all(10),
+    this.padding = const EdgeInsets.all(12),
   });
 
-  final VoidCallback onPressed;
+  final  void Function()? onPressed;
   final String addText;
   final bool trueSize;
   final Color? backgroundColor;
@@ -44,11 +44,11 @@ class TxtBtn extends StatelessWidget {
         mainAxisSize: trueSize ? MainAxisSize.max : MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Text(addText, style: TextStyle(color: txtColor, fontSize: 18)),
+          Text(addText, style: TextStyle(color: txtColor)),
           if(withIcon)
             SizedBox(width: 10,),
           if(withIcon)
-            Icon(icon, color: iconColor, size: 25,),
+            Icon(icon, color: iconColor),
           // Image.asset('assets/icons/black-down.png', color: Colors.white,)
         ],
       ),

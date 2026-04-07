@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:garbage_out/src/common_widgets/drop_down_field.dart';
 import 'package:garbage_out/src/common_widgets/terms_text.dart';
 import 'package:garbage_out/src/constant/padding_constant.dart';
 
+import '../../../common_widgets/app_form_drop_down_field.dart';
 import '../../../constant/color_constant.dart';
 import '../../../constant/gap_constant.dart';
 
@@ -91,7 +91,7 @@ class _RewardPageState extends ConsumerState<RewardPage> {
               ),
               Text('Discount on your next pickup', style: TextStyle()),
               gph10,
-              DropDownField(
+              AppFormDropDownField(
                 name: '',
                 items: ['- Select offer -'],
                 selectedStatus: '- Select offer -',
@@ -112,7 +112,7 @@ class _RewardPageState extends ConsumerState<RewardPage> {
                 ),
               ),
               gph10,
-              DropDownField(
+              AppFormDropDownField(
                 name: '',
                 items: ['- Select offer -'],
                 selectedStatus: '- Select offer -',
@@ -124,7 +124,7 @@ class _RewardPageState extends ConsumerState<RewardPage> {
                 ),
               ),
               gph20,
-              DropDownField(
+              AppFormDropDownField(
                 name: '',
                 items: ['- Select offer -'],
                 selectedStatus: '- Select offer -',
@@ -136,7 +136,7 @@ class _RewardPageState extends ConsumerState<RewardPage> {
                 ),
               ),
               gph20,
-              DropDownField(
+              AppFormDropDownField(
                 name: '',
                 items: ['- Select offer -'],
                 selectedStatus: '- Select offer -',

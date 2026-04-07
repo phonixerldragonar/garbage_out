@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:garbage_out/src/constant/color_constant.dart';
 
@@ -17,19 +18,39 @@ class BottomBar extends StatelessWidget {
       selectedItemColor: paintGreen,
       items: [
         BottomNavigationBarItem(
-          icon: Image.asset('assets/images/house.png'),
+          icon: Icon(
+            CupertinoIcons.home,
+            size: 28,
+            weight: 20,
+            fontWeight: FontWeight.bold,
+          ), //Image.asset('assets/images/house.png'),
           label: 'Home',
         ),
         BottomNavigationBarItem(
-          icon: Image.asset('assets/images/delivery-truck.png'),
+          icon: Icon(
+            CupertinoIcons.car_detailed,
+            size: 28,
+            weight: 20,
+            fontWeight: FontWeight.bold,
+          ), //Image.asset('assets/images/delivery-truck.png'),
           label: 'Pickups',
         ),
         BottomNavigationBarItem(
-          icon: Image.asset('assets/images/ultimate_garbage.png'),
+          icon: Icon(
+            CupertinoIcons.trash,
+            size: 28,
+            weight: 20,
+            fontWeight: FontWeight.bold,
+          ), //Image.asset('assets/images/ultimate_garbage.png'),
           label: 'Bins',
         ),
         BottomNavigationBarItem(
-          icon: Image.asset('assets/images/fluent_reward.png'),
+          icon: Icon(
+            CupertinoIcons.gift,
+            size: 28,
+            weight: 20,
+            fontWeight: FontWeight.bold,
+          ), //Image.asset('assets/images/fluent_reward.png'),
           label: 'Rewards',
         ),
       ],

@@ -13,9 +13,6 @@ _SignupRequest _$SignupRequestFromJson(Map<String, dynamic> json) =>
       firstName: json['firstName'] as String,
       lastName: json['lastName'] as String,
       phoneNumber: json['phoneNumber'] as String,
-      role: json['role'] as String? ?? 'Admin',
-      assignedZone: json['assignedZone'] as String,
-      vehicleNumber: json['vehicleNumber'] as String,
     );
 
 Map<String, dynamic> _$SignupRequestToJson(_SignupRequest instance) =>
@@ -25,7 +22,4 @@ Map<String, dynamic> _$SignupRequestToJson(_SignupRequest instance) =>
       'firstName': instance.firstName,
       'lastName': instance.lastName,
       'phoneNumber': instance.phoneNumber,
-      'role': instance.role,
-      'assignedZone': instance.assignedZone,
-      'vehicleNumber': instance.vehicleNumber,
     };

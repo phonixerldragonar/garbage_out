@@ -1,10 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
 import 'package:form_builder_validators/form_builder_validators.dart';
+import 'package:garbage_out/src/common_widgets/app_text_button.dart';
 import 'package:garbage_out/src/constant/gap_constant.dart';
-
+import '../../../common_widgets/app_form_text_field.dart';
 import '../../../common_widgets/txt_btn.dart';
-import '../../../common_widgets/txt_form_field.dart';
 import '../../../constant/color_constant.dart';
 
 class MtmMomoDetail extends StatefulWidget {
@@ -19,16 +19,21 @@ class _MtmMomoDetailState extends State<MtmMomoDetail> {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Image.asset(''),
+        Text(
+          'Mtm Momo Page',
+          style: TextStyle(
+            fontSize: 20,
+            fontWeight: FontWeight.bold,
+            color: darkGreen,
+          ),
+        ),
+        gph10,
+        Image.asset("assets/images/MTN_logo.png", width: 200,),
         gph20,
-        Text('Mtm Momo Page', style: TextStyle(fontSize: 20)),
-        gph20,
-        TxtFormField(
-          //controller: _signupPhoneNumberController,
-          labelTxt: const Text('Phone Number'),
-          name: 'PhoneNumber',
-          leadIcon: Icons.phone_outlined,
-
+        AppFormTextField(
+          name: "PhoneNumber",
+          label: "Phone Number",
+          prefixIcon: Icon(CupertinoIcons.phone),
           keyboardType: TextInputType.phone,
           inputFormatters: [
             FilteringTextInputFormatter.digitsOnly,
@@ -38,23 +43,10 @@ class _MtmMomoDetailState extends State<MtmMomoDetail> {
             FormBuilderValidators.required(
               errorText: 'Phone Number is required',
             ),
-            FormBuilderValidators.phoneNumber(
-              regex:
-                  r'^(0)(20|23|24|25|26|27|28|50|54|55|56|57|59)\d{7}$'
-                      as RegExp,
-              errorText: 'Enter a valid phone number',
-            ),
           ]),
         ),
         gph20,
-        TxtBtn(
-          onPressed: () {},
-          addText: 'Confirm',
-          backgroundColor: lightGrey,
-          borderColor: lightGrey,
-          txtColor: paintGreen,
-          withIcon: false,
-        ),
+        AppTextButton(text: "Confirm", onPressed: () {})
       ],
     );
   }

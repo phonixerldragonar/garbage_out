@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:garbage_out/src/constant/padding_constant.dart';
 import 'package:garbage_out/src/features/payment/presentation/at_money_detail.dart';
 import 'package:garbage_out/src/features/payment/presentation/mastercard_detail.dart';
 import 'package:garbage_out/src/features/payment/presentation/mtm_momo_detail.dart';
@@ -31,13 +32,14 @@ class _PaymentDetailPageState extends State<PaymentDetailPage> {
       ),
       body: SafeArea(
         child: SingleChildScrollView(
+          padding: pdAll20,
           child: Column(
             children: [
               switch (widget.payment) {
                 PaymentType.atMoney => const AtMoneyDetail(),
                 PaymentType.teleCelCash => const TeleCelDetail(),
                 PaymentType.mtmMomo => const MtmMomoDetail(),
-                PaymentType.mastercard => const MtmMomoDetail(),
+                PaymentType.mastercard => const MastercardDetail(),
               },
             ],
           ),

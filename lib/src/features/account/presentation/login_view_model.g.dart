@@ -33,7 +33,7 @@ final class LoginViewModelProvider
   LoginViewModel create() => LoginViewModel();
 }
 
-String _$loginViewModelHash() => r'c548dc0346ee3cee1a1f300144f68865cb8a099b';
+String _$loginViewModelHash() => r'ea9c4969b3e385efbcac40efe689255aafe6cf38';
 
 abstract class _$LoginViewModel extends $AsyncNotifier<dynamic> {
   FutureOr<dynamic> build();

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:garbage_out/src/features/account/presentation/additional_sign_up_info_page.dart';
 import 'package:garbage_out/src/features/account/presentation/apple_login.dart';
 import 'package:garbage_out/src/features/account/presentation/gmail_login.dart';
 import 'package:garbage_out/src/features/account/presentation/log_in_page.dart';
@@ -7,7 +6,6 @@ import 'package:garbage_out/src/features/account/presentation/sign_up_page.dart'
 import 'package:garbage_out/src/features/bins/presentation/bins_page.dart';
 import 'package:garbage_out/src/features/home/presentation/home_page.dart';
 import 'package:garbage_out/src/features/home/presentation/support_page.dart';
-import 'package:garbage_out/src/features/introduction/presentation/introduction_page.dart';
 import 'package:garbage_out/src/features/navigation/presentation/navigation_page.dart';
 import 'package:garbage_out/src/features/payment/presentation/paymentType.dart';
 import 'package:garbage_out/src/features/payment/presentation/payment_detail_page.dart';
@@ -19,6 +17,8 @@ import 'package:garbage_out/src/features/reward/presentation/reward_page.dart';
 import 'package:garbage_out/src/routing/route_names.dart';
 import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+
+import '../features/introduction/presentation/intro_page.dart';
 part 'route.g.dart';
 
 @Riverpod()
@@ -31,7 +31,7 @@ GoRouter route(ref) {
         path: '/',
         name: RouteNames.intro.name,
         pageBuilder: (context, state) =>
-            MaterialPage(child: IntroductionPage()),
+            MaterialPage(child: IntroPage()),
         routes: [
           GoRoute(
             path: '/login',
@@ -56,15 +56,6 @@ GoRouter route(ref) {
             path: '/signup',
             name: RouteNames.signup.name,
             pageBuilder: (context, state) => MaterialPage(child: SignUpPage()),
-            routes: [
-              GoRoute(
-                path: 'additionalSignup',
-                name: RouteNames.additionalSignup.name,
-                pageBuilder: (context, state) =>
-                    MaterialPage(child: AdditionalSignUpInfoPage()),
-                routes: [],
-              ),
-            ],
           ),
           GoRoute(
             path: '/myPickups',

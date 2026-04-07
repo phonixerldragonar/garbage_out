@@ -1,14 +1,14 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:garbage_out/src/common_widgets/app_form_date_picker.dart';
+import 'package:garbage_out/src/common_widgets/app_form_text_field.dart';
 import 'package:garbage_out/src/common_widgets/switch_btn.dart';
-import 'package:garbage_out/src/common_widgets/time_and_date_field.dart';
-import 'package:garbage_out/src/common_widgets/txt_btn.dart';
-import 'package:garbage_out/src/common_widgets/txt_form_field.dart';
 import 'package:garbage_out/src/constant/padding_constant.dart';
 import 'package:garbage_out/src/routing/route_names.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../common_widgets/app_text_button.dart';
 import '../../../constant/color_constant.dart';
 import '../../../constant/gap_constant.dart';
 
@@ -95,19 +95,20 @@ class _PickupsPageState extends ConsumerState<PickupsPage> {
                 style: TextStyle(color: darkGreen, fontWeight: FontWeight.bold),
               ),
               gph10,
-              TimeAndDateField(
-                name: 'Date',
-                inputType: InputType.date,
-                icon: Icons.calendar_month_outlined,
-                hintText: 'yyyy/mm/dd',
+              AppFormDatePicker(
+                name: "Date",
+                hintText: "DD/MM/YYYY",
+                prefixIcon: Icon(CupertinoIcons.calendar),
               ),
               gph20,
               Text('Plan', style: TextStyle(color: darkGreen, fontWeight: FontWeight.bold)),
               gph10,
-              TxtFormField(
-                hintText: 'Daily',
-                name: 'Plan',
-                leadIcon: Icons.next_plan_outlined,
+              AppFormTextField(
+                name: "Plan",
+                hintText: "Daily",
+                prefixIcon: Icon(
+                  CupertinoIcons.cube_box,
+                ),
               ),
               gph20,
               Text(
@@ -115,21 +116,19 @@ class _PickupsPageState extends ConsumerState<PickupsPage> {
                 style: TextStyle(color: darkGreen, fontWeight: FontWeight.bold),
               ),
               gph10,
-              TxtFormField(
-                hintText: 'G W-XXXX-XXXX',
-                name: 'Location',
-                leadIcon: Icons.map_outlined,
+              AppFormTextField(
+                name: "Location",
+                hintText: "GA-XXXX-XXXX",
+                prefixIcon: Icon(
+                  CupertinoIcons.map,
+                ),
               ),
               gph20,
               gph20,
               gph20,
-              TxtBtn(
+              AppTextButton(
+                text: "Confirm",
                 onPressed: () => context.goNamed(RouteNames.payment.name),
-                addText: 'Confirm',
-                backgroundColor: lightGrey,
-                borderColor: lightGrey,
-                txtColor: paintGreen,
-                withIcon: false,
               ),
             ],
           ),

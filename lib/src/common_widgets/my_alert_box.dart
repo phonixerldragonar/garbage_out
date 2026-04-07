@@ -1,47 +1,52 @@
 import 'package:flutter/material.dart';
 import 'package:garbage_out/src/constant/color_constant.dart';
 
-Future<Future<Object?>> myAlertBox(
+Future<void> showAlertDialog(
   BuildContext context, {
-  String title = 'Reset Password Failed!',
-  String alertTxt = 'Please try Again...',
-  String alertSymbol = 'assets/logos/Alert triangle.png',
-  required void Function() onPressed,
-}) async {
+  String title = 'Action Failed',
+  String message = 'Please try again.',
+  String assetIcon = 'assets/images/Alert triangle.png',
+  String buttonText = 'OK',
+  VoidCallback? onPressed,
+}) {
   return showGeneralDialog(
     context: context,
     barrierDismissible: false,
     barrierLabel: MaterialLocalizations.of(context).modalBarrierDismissLabel,
-    transitionDuration: const Duration(milliseconds: 200),
+    transitionDuration: const Duration(milliseconds: 250),
     transitionBuilder: (context, animation, secondaryAnimation, child) {
+      final curved = CurvedAnimation(parent: animation, curve: Curves.easeOut);
+
       return SlideTransition(
-        position: CurvedAnimation(
-          parent: animation,
-          curve: Curves.easeOut,
-        ).drive(Tween<Offset>(begin: const Offset(0, -1.0), end: Offset.zero)),
+        position: Tween<Offset>(
+          begin: const Offset(0, -1),
+          end: Offset.zero,
+        ).animate(curved),
         child: child,
       );
     },
     pageBuilder: (context, animation, secondaryAnimation) {
       return AlertDialog(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16.0),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         backgroundColor: Colors.white,
-        icon: Image.asset(
-          alertSymbol,
-          width: 60,
-          height: 60,
-        ), //const Icon(Icons.info_outline, size: 60, color: primary),
+        icon: Image.asset(assetIcon, width: 60, height: 60),
         title: Text(
           title,
           textAlign: TextAlign.center,
-          softWrap: true,
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
         ),
-        content: SizedBox(),
+        content: Text(message, textAlign: TextAlign.center),
         actionsAlignment: MainAxisAlignment.center,
-        actions: [],
+        actions: [
+          ElevatedButton(
+            onPressed: onPressed,
+            style: ElevatedButton.styleFrom(backgroundColor: paintGreen),
+            child: Text(
+              buttonText,
+              style: TextStyle(color: Colors.white, fontSize: 18),
+            ),
+          ),
+        ],
       );
     },
   );

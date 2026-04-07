@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:garbage_out/src/common_widgets/app_text_button.dart';
 
 import '../../../common_widgets/txt_btn.dart';
 import '../../../constant/color_constant.dart';
@@ -17,16 +18,11 @@ class _MastercardDetailState extends State<MastercardDetail> {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Text('Mastercard Page', style: TextStyle(fontSize: 20),),
+        Text('Mastercard Page', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: darkGreen),),
+        gph10,
+        Image.asset("assets/images/master_card_logo.png", width: 200,),
         gph20,
-        TxtBtn(
-          onPressed: () {},
-          addText: 'Confirm',
-          backgroundColor: lightGrey,
-          borderColor: lightGrey,
-          txtColor: paintGreen,
-          withIcon: false,
-        ),
+        AppTextButton(text: "Confirm", onPressed: () {})
       ],
     );  }
 }

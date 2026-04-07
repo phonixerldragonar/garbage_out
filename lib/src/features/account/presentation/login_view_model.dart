@@ -1,9 +1,8 @@
-
-
-import 'package:garbage_out/src/features/account/data/repository/auth_repository.dart';
+import 'package:garbage_out/src/features/account/data/repository/api_auth_repository.dart';
 import 'package:garbage_out/src/features/account/domain/login_request.dart';
-import 'package:garbage_out/src/features/account/domain/signup_request.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+
+import '../data/repository/auth_repository.dart';
 part 'login_view_model.g.dart';
 
 @Riverpod()
@@ -19,25 +18,7 @@ class LoginViewModel extends _$LoginViewModel {
     state = AsyncValue.loading();
 
     final result = await AsyncValue.guard(() async {
-      final response = await _authRepo.submitLoginData(loginRequest);
-      if (response.statusCode == 200) {
-        return true; // success
-      } else {
-        throw Exception('Failed with status: ${response.statusCode}');
-      }
-    });
-
-    state = result;
-
-    return result.hasValue && result.value == true;
-  }
-
-
-  Future<bool> submitSignupData(SignupRequest signupRequest) async {
-    state = AsyncValue.loading();
-
-    final result = await AsyncValue.guard(() async {
-      final response = await _authRepo.submitSignupData(signupRequest);
+      final response = await _authRepo.login(loginRequest);
       if (response.statusCode == 200) {
         return true; // success
       } else {

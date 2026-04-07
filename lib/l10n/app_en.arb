@@ -3,5 +3,69 @@
   "appTitle": "My App",
   "@appTitle": {"description": "App title"},
   "helloWorld": "Hello World!",
-  "welcomeUser": "Welcome, {userName}!"
+  "welcomeUser": "Welcome, {userName}!",
+  "garbageOut": "Garbage out...",
+  "@garbageOut": {
+    "description": "Message indicating the garbage collection is happening"
+  },
+  "garbageOutOnly": "Garbage out",
+  "@garbageOutOnly": {
+      "description": "Message indicating the garbage collection is happening"
+  },
+  "getStarted": "Get Started",
+  "@getStarted": {
+    "description": "Text for starting the app or onboarding"
+  },
+  "signUp": "Sign Up",
+  "@signUp": { "description": "Sign Up button or text" },
+  "firstName": "First Name",
+  "@firstName": { "description": "First name input label" },
+  "lastName": "Last Name",
+  "@lastName": { "description": "Last name input label" },
+  "email": "Email",
+  "@email": { "description": "Email input label" },
+  "phoneNumber": "Phone Number",
+  "@phoneNumber": { "description": "Phone number input label" },
+  "password": "Password",
+  "@password": { "description": "Password input label" },
+  "selectRole": "Select A Role",
+  "@selectRole": { "description": "Text for role selection" },
+  "household": "Household",
+  "@household": { "description": "Household role option" },
+  "business": "Business",
+  "@business": { "description": "Business role option" },
+  "agreeTerms": "I agree to the terms and conditions",
+  "@agreeTerms": { "description": "Terms and conditions label" },
+  "continueWith": "Continue with ...",
+  "@continueWith": { "description": "Social login prompt text" },
+  "alreadyAccount": "Already have an account? ",
+  "@alreadyAccount": { "description": "Text for login prompt" },
+  "logIn": "Log In",
+  "@logIn": { "description": "Login text" },
+  "agreeTerms": "I agree to the terms and conditions",
+  "@agreeTerms": {
+    "description": "Checkbox text where user agrees to terms and conditions"
+  },
+  "forGarbageOut": " for Garbage Out",
+  "@forGarbageOut": {
+    "description": "Checkbox text where user agrees to terms and conditions"
+  },
+  "readMore": "Read More",
+  "@readMore": {
+    "description": "Button or link text to expand and view additional content"
+  },
+    "rememberMe": "Remember me",
+    "@rememberMe": {
+      "description": "Checkbox label to keep user logged in"
+    },
+
+    "areYouNewHere": "Are you new here? ",
+    "@areYouNewHere": {
+      "description": "Prompt shown to new users on the login screen"
+    },
+
+    "forgotPassword": "Forgot password?",
+    "@forgotPassword": {
+      "description": "Link text for password recovery"
+    }
 }

@@ -115,6 +115,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Welcome, {userName}!'**
   String welcomeUser(Object userName);
+
+  /// Message indicating the garbage collection is happening
+  ///
+  /// In en, this message translates to:
+  /// **'Garbage out...'**
+  String get garbageOut;
+
+  /// Message indicating the garbage collection is happening
+  ///
+  /// In en, this message translates to:
+  /// **'Garbage out'**
+  String get garbageOutOnly;
+
+  /// Text for starting the app or onboarding
+  ///
+  /// In en, this message translates to:
+  /// **'Get Started'**
+  String get getStarted;
+
+  /// Sign Up button or text
+  ///
+  /// In en, this message translates to:
+  /// **'Sign Up'**
+  String get signUp;
+
+  /// First name input label
+  ///
+  /// In en, this message translates to:
+  /// **'First Name'**
+  String get firstName;
+
+  /// Last name input label
+  ///
+  /// In en, this message translates to:
+  /// **'Last Name'**
+  String get lastName;
+
+  /// Email input label
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get email;
+
+  /// Phone number input label
+  ///
+  /// In en, this message translates to:
+  /// **'Phone Number'**
+  String get phoneNumber;
+
+  /// Password input label
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get password;
+
+  /// Text for role selection
+  ///
+  /// In en, this message translates to:
+  /// **'Select A Role'**
+  String get selectRole;
+
+  /// Household role option
+  ///
+  /// In en, this message translates to:
+  /// **'Household'**
+  String get household;
+
+  /// Business role option
+  ///
+  /// In en, this message translates to:
+  /// **'Business'**
+  String get business;
+
+  /// Checkbox text where user agrees to terms and conditions
+  ///
+  /// In en, this message translates to:
+  /// **'I agree to the terms and conditions'**
+  String get agreeTerms;
+
+  /// Social login prompt text
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with ...'**
+  String get continueWith;
+
+  /// Text for login prompt
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account? '**
+  String get alreadyAccount;
+
+  /// Login text
+  ///
+  /// In en, this message translates to:
+  /// **'Log In'**
+  String get logIn;
+
+  /// Checkbox text where user agrees to terms and conditions
+  ///
+  /// In en, this message translates to:
+  /// **' for Garbage Out'**
+  String get forGarbageOut;
+
+  /// Button or link text to expand and view additional content
+  ///
+  /// In en, this message translates to:
+  /// **'Read More'**
+  String get readMore;
+
+  /// Checkbox label to keep user logged in
+  ///
+  /// In en, this message translates to:
+  /// **'Remember me'**
+  String get rememberMe;
+
+  /// Prompt shown to new users on the login screen
+  ///
+  /// In en, this message translates to:
+  /// **'Are you new here? '**
+  String get areYouNewHere;
+
+  /// Link text for password recovery
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password?'**
+  String get forgotPassword;
 }
 
 class _AppLocalizationsDelegate
